@@ -1,0 +1,337 @@
+.header {
+  background-color: var(--bg-primary);
+  color: white;
+  padding: 0.5rem 0;
+  position: sticky;
+  top: 0;
+  margin-top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  transition: var(--transition-standard);
+  order: 2;
+}
+/* header top widgets removed — header sits at top */
+
+.header.scrolled {
+  background-color: rgba(10, 25, 47, 0.95);
+  padding: 0.4rem 0;
+}
+
+.header-container {
+  max-width: 1200px; /* slightly tighter max-width */
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  display: none;
+}
+
+.logo h1 {
+  font-size: 1.8rem;
+  margin: 0;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  transition: var(--transition-standard);
+}
+
+.logo h1:hover {
+  transform: translateX(5px);
+}
+
+.logo p {
+  font-size: 0.8rem;
+  margin: 0;
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+/* Alignment fixes: make logo letters and nav links consistent */
+.logo {
+  /* small gap between headline and subline to avoid relying on margins */
+  gap: 0.15rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.logo h1 {
+  line-height: 1; /* normalize vertical spacing of headline letters */
+  letter-spacing: 0.2px; /* subtle tightening for consistent letter placement */
+  display: inline-block; /* avoid subpixel baseline shifts */
+  transform: translateZ(0); /* promote to its own layer to avoid rendering jitter */
+}
+
+.logo p {
+  line-height: 1;
+  margin-top: 0.15rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  width: 100%; /* take full width for proper spacing */
+  justify-content: center;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  justify-content: center; /* center nav items */
+  gap: 0.75rem; /* tighter spacing between nav items */
+  width: 100%;
+}
+
+.nav-item {
+  position: relative;
+  margin: 0; /* remove margin since we're using gap */
+}
+
+.nav-item > a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.5rem 0.85rem; /* even tighter padding */
+  /* use inline-flex so text is vertically centered within padding and consistent across browsers */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+  transition: var(--transition-standard);
+  position: relative;
+  font-weight: 500;
+  font-size: 0.95rem; /* slightly smaller text size */
+  border-radius: 6px;
+  -webkit-font-smoothing: antialiased;
+  white-space: nowrap; /* prevent text wrapping */
+  min-width: fit-content;
+}
+
+.nav-item > a:hover {
+  color: var(--accent-teal);
+  background: rgba(100, 255, 218, 0.1);
+  transform: translateY(-2px);
+}
+
+.nav-item > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  transition: var(--transition-standard);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.nav-item > a:hover::after {
+  width: 70%;
+}
+
+.nav-item.active > a {
+  color: var(--accent-teal);
+  background: rgba(100, 255, 218, 0.15);
+}
+
+.nav-item:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--bg-secondary);
+  min-width: 220px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: var(--transition-standard);
+  z-index: 1000;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(100, 255, 218, 0.2);
+}
+
+.dropdown ul {
+  list-style: none;
+  padding: 0.8rem 0;
+  margin: 0;
+}
+
+.dropdown li {
+  padding: 0;
+}
+
+.dropdown li a {
+  display: block;
+  padding: 0.9rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-lighter);
+  transition: var(--transition-standard);
+  font-weight: 500;
+}
+
+.dropdown li a:hover {
+  background-color: var(--bg-card);
+  color: var(--accent-teal);
+  padding-left: 1.8rem;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: var(--transition-standard);
+}
+
+.hamburger:hover {
+  background: rgba(100, 255, 218, 0.1);
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: var(--accent-teal);
+  margin: 4px 0;
+  transition: var(--transition-standard);
+  border-radius: 2px;
+}
+
+.nav-item > a.home-icon {
+  font-size: 1rem; /* more compact icon */
+  padding: 0.45rem 0.7rem; /* tighter home icon padding */
+  color: var(--accent-teal);
+}
+
+.nav-item > a.home-icon:hover {
+  transform: scale(1.1) translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0.4rem 0;
+  }
+
+  .header-container {
+    padding: 0 1.5rem;
+    justify-content: space-between;
+  }
+
+  .nav {
+    position: fixed;
+    top: calc(36px + 50px);
+    left: -100%;
+    width: 80%;
+    height: calc(100vh - 36px - 50px);
+    background-color: rgba(10, 25, 47, 0.98);
+    transition: var(--transition-standard);
+    z-index: 999;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-open {
+    left: 0;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    padding: 1.5rem;
+    justify-content: flex-start;
+    gap: 0.5rem; /* smaller gap for mobile */
+  }
+
+  .nav-item {
+    margin: 0.3rem 0; /* add slight margin for mobile */
+  }
+
+  .nav-item > a {
+    color: #ffffff !important;
+    padding: 1rem 1.5rem;
+    margin: 0.2rem 0;
+    display: block;
+    width: 100%;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    text-align: center; /* center align text in mobile */
+  }
+
+  .nav-item > a:hover {
+    color: #06b6d4 !important;
+    background: rgba(6, 182, 212, 0.2);
+    transform: translateX(5px);
+    border-color: #06b6d4;
+  }
+
+  .nav-item > a.home-icon {
+    color: #06b6d4 !important;
+    text-align: center;
+    font-size: 1.3rem;
+  }
+
+  .dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    background-color: rgba(17, 34, 64, 0.8);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    margin-top: 0.5rem;
+    border-radius: 6px;
+  }
+
+  .dropdown ul {
+    padding: 0.5rem 0;
+  }
+
+  .dropdown li {
+    margin: 0;
+  }
+
+  .dropdown li a {
+    color: #ffffff !important;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border: none;
+    background: transparent;
+  }
+
+  .dropdown li a:hover {
+    color: #06b6d4 !important;
+    background: rgba(100, 255, 218, 0.1);
+  }
+
+  .dropdown-open {
+    max-height: 300px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}

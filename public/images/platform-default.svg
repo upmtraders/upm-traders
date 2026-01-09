@@ -1,0 +1,28 @@
+<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="platGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e;stop-opacity:0.2" />
+      <stop offset="100%" style="stop-color:#1e293b;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="100" height="100" fill="url(#platGrad)" rx="10"/>
+  
+  <!-- Monitor/Screen -->
+  <rect x="20" y="25" width="60" height="40" fill="#1e293b" stroke="#22c55e" stroke-width="2" rx="4"/>
+  <rect x="25" y="30" width="50" height="30" fill="#0f172a" rx="2"/>
+  
+  <!-- Chart/Graph lines -->
+  <polyline points="30,45 35,40 40,42 45,35 50,38 55,33 60,36 65,30 70,35" 
+            stroke="#22c55e" stroke-width="2" fill="none"/>
+  <polyline points="30,50 35,48 40,52 45,47 50,50 55,45 60,48 65,42 70,46" 
+            stroke="#06b6d4" stroke-width="1.5" fill="none"/>
+  
+  <!-- Stand -->
+  <rect x="45" y="65" width="10" height="8" fill="#22c55e" opacity="0.8"/>
+  <rect x="35" y="72" width="30" height="3" fill="#22c55e" opacity="0.8" rx="1"/>
+  
+  <!-- Text -->
+  <text x="50" y="90" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="8" opacity="0.8">PLATFORM</text>
+</svg>
